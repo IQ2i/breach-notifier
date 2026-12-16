@@ -21,7 +21,7 @@ final class FreeMobileChannelSenderTest extends TestCase
     public function testExtractsPhoneFromRecipientDsn(): void
     {
         $sent = [];
-        $transport = $this->createMock(TransportInterface::class);
+        $transport = $this->createStub(TransportInterface::class);
         $transport->method('send')->willReturnCallback(function (SmsMessage $message) use (&$sent) {
             $sent[] = $message;
 
